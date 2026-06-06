@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>CDME 2026 | Training Insights Hub</title>
+  <!-- Google Fonts & simple reset -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f4f9fc;
+      color: #0a2b3e;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    h1, h2, h3 {
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: #ffffff;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+      border-bottom: 1px solid #e2edf2;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(2px);
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      max-width: 1450px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-size: 1.55rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #1a4b6e, #2b7a4b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+    .nav-link {
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0.5rem 0;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+      color: #1f4e6e;
+    }
+    .nav-link.active {
+      border-bottom-color: #2b7a4b;
+      color: #0f3b2c;
+    }
+    .nav-link:hover {
+      border-bottom-color: #8bbf9a;
+    }
+
+    /* Pages */
+    .page {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+    .page.active-page {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    /* Hero */
+    .hero-title {
+      text-align: center;
+      padding: 2.5rem 0 1.5rem;
+    }
+    .hero-title h1 {
+      font-size: 2.8rem;
+      background: linear-gradient(135deg, #1f5e3f, #1e4b6e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-title p {
+      color: #3c6e4f;
+      margin-top: 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    /* GALLERY (side scroll) */
+    .gallery-section {
+      margin: 2rem 0 3rem;
+    }
+    .gallery-scroll {
+      display: flex;
+      overflow-x: auto;
+      gap: 1.8rem;
+      scroll-behavior: smooth;
+      padding: 1rem 0.5rem 2rem;
+      scrollbar-width: thin;
+      cursor: grab;
+    }
+    .gallery-scroll:active { cursor: grabbing; }
+    .gallery-scroll::-webkit-scrollbar { height: 6px; }
+    .gallery-scroll::-webkit-scrollbar-track { background: #d9e2e8; border-radius: 10px; }
+    .gallery-scroll::-webkit-scrollbar-thumb { background: #2b7a4b; border-radius: 10px; }
+    .gallery-card {
+      min-width: 280px;
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 12px 22px -12px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+    .gallery-card:hover { transform: translateY(-6px); box-shadow: 0 20px 28px -12px rgba(0,0,0,0.2); }
+    .gallery-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      background: #cbd5e1;
+    }
+    .gallery-card h3 { padding: 1rem 1rem 0.4rem; font-size: 1.2rem; }
+    .gallery-card p { padding: 0 1rem 1.2rem; color: #2d5a3b; font-size: 0.9rem; }
+
+    /* TASKS PAGE - Divisions style */
+    .insights-header {
+      margin: 1.5rem 0 2rem;
+      text-align: center;
+    }
+    .division-block {
+      background: white;
+      border-radius: 32px;
+      margin-bottom: 3rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      overflow: hidden;
+      border: 1px solid #e6f0ea;
+    }
+    .division-title {
+      background: #eef6f1;
+      padding: 1.2rem 2rem;
+      font-size: 1.7rem;
+      font-weight: 700;
+      border-left: 6px solid #2b7a4b;
+    }
+    .subdivision-item {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      padding: 2rem;
+      border-bottom: 1px solid #e2edf2;
+      align-items: center;
+    }
+    .subdivision-item:last-child { border-bottom: none; }
+    .subdiv-img {
+      flex: 1.2;
+      min-width: 210px;
+    }
+    .subdiv-img img {
+      width: 100%;
+      height: auto;
+      max-height: 190px;
+      object-fit: cover;
+      border-radius: 24px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+      background: #deede5;
+    }
+    .subdiv-text {
+      flex: 2;
+    }
+    .subdiv-text h4 {
+      font-size: 1.4rem;
+      color: #1a4d2e;
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .task-badge {
+      background: #2b7a4b20;
+      color: #1f5e3f;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+    }
+    .subdiv-text p {
+      line-height: 1.5;
+      color: #2c3e2f;
+      margin-bottom: 0.5rem;
+    }
+    .code-note {
+      font-family: monospace;
+      background: #f1f9f3;
+      padding: 0.3rem 0.7rem;
+      border-radius: 16px;
+      font-size: 0.85rem;
+      display: inline-block;
+      margin-top: 0.5rem;
+    }
+
+    /* Relevance Sections (company value) */
+    .relevance-section {
+      background: linear-gradient(115deg, #e9f3ef 0%, #dbece5 100%);
+      border-radius: 40px;
+      padding: 2.2rem 2rem;
+      margin: 3rem 0 4rem;
+    }
+    .relevance-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+    }
+    .relevance-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: space-between;
+    }
+    .rel-card {
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(3px);
+      border-radius: 28px;
+      padding: 1.5rem;
+      flex: 1;
+      min-width: 210px;
+      border: 1px solid #cfe3da;
+    }
+    .rel-card h4 { font-size: 1.4rem; margin-bottom: 0.8rem; color: #1b5e3f; }
+
+    /* Company relevance standalone page */
+    .relevance-page-card {
+      background: white;
+      border-radius: 32px;
+      padding: 2rem;
+      margin: 2rem 0;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+    }
+    .stats-highlight {
+      background: #eef6f1;
+      border-radius: 28px;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      color: #537a6a;
+      border-top: 1px solid #cfe0d8;
+      margin-top: 2rem;
+    }
+    @media (max-width: 760px) {
+      .nav-container { flex-direction: column; gap: 0.8rem; }
+      .subdivision-item { flex-direction: column; }
+      .hero-title h1 { font-size: 2rem; }
+      .division-title { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="navbar">
+  <div class="nav-container">
+    <div class="logo">⚡ CDME 2026 | Training Insights</div>
+    <div class="nav-links">
+      <div class="nav-link active" data-page="home">Home & Gallery</div>
+      <div class="nav-link" data-page="tasks">All Tasks Performed</div>
+      <div class="nav-link" data-page="relevance">Relevance in Real World</div>
+      <div class="nav-link"><a href="index1.html">Gallery</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PAGE 1: HOME + TITLE + GALLERY (side scroll) + relevance preview ================= -->
+<div id="homePage" class="page active-page">
+  <div class="container">
+    <div class="hero-title">
+      <h1>📊 Capacity Building: Dynamic Modeling & Analysis of Electric Grid</h1>
+      <p>Frequency Stability · Small Signal · Transient Stability · Voltage Stability · Hands-on Simulation Tasks</p>
+    </div>
+    <!-- Sideways gallery -->
+    <div class="gallery-section">
+      <h2 style="margin-bottom: 0.5rem;">🎯 Core Training Modules</h2>
+      <p style="margin-bottom: 1rem; color: #386a50;">← drag sideways to explore key task categories →</p>
+      <div class="gallery-scroll" id="galleryScroll"></div>
+    </div>
+    <!-- Brief company relevance teaser (but full page exists) -->
+    <div class="relevance-section">
+      <div class="relevance-title"><span>🏢</span> <span>Strategic Relevance Snapshot</span></div>
+      <div class="relevance-grid">
+        <div class="rel-card"><h4>🔧 Grid Reliability</h4><p>Frequency Nadir, RoCoF, inertia estimation → real-time control center improvements.</p></div>
+        <div class="rel-card"><h4>📈 Oscillation Damping</h4><p>Eigenvalue analysis & PSS tuning mitigate inter-area oscillations, prevent blackouts.</p></div>
+        <div class="rel-card"><h4>🌱 Renewable Integration</h4><p>Voltage stability (QV/PV) & transient stability indices for RES-rich grids like Nepal.</p></div>
+      </div>
+      <p style="margin-top: 1rem; font-weight: 500;">✅ Direct application: NEA planning, hydropower digital twins (OpenHPL), and Kathmandu Valley protection coordination. <a href="#" style="color:#1f5e3f; font-weight:600;" class="nav-link" data-page="relevance">→ Explore full Company Relevance page</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PAGE 2: TASKS (Divisions + Subdivisions with images and text) ================= -->
+<div id="tasksPage" class="page">
+  <div class="container">
+    <div class="insights-header">
+      <h2 style="font-size: 2.3rem;">Complete Workshop Task Inventory</h2>
+      <p style="color: #2b6e46;">All hands-on assignments from Day 1 to final sessions — each task includes description, image, and simulation context</p>
+    </div>
+    <div id="tasksContainer"></div>
+    
+    <!-- Additional relevance block inside tasks page (company alignment) -->
+    <div class="relevance-section" style="background: linear-gradient(125deg, #e0f0e9, #c9e2d8);">
+      <div class="relevance-title"><span>⚙️</span> <span>Company-Level Competency Alignment</span></div>
+      <div class="relevance-grid">
+        <div class="rel-card"><h4>Real-time analytics</h4><p>Tasks include CSV export, frequency indices → ready for SCADA/PMU validation.</p></div>
+        <div class="rel-card"><h4>Hydropower focus</h4><p>Generator outage, load increase, governor response → Marsyangdi-like plant tuning.</p></div>
+        <div class="rel-card"><h4>Protection coordination</h4><p>Fault simulations & relay response directly transferable to N-1 contingency planning.</p></div>
+      </div>
+      <p style="margin-top: 1rem;"><strong>Value delivered:</strong> Each task mirrors real-world disturbances (faults, generation loss, load steps) → workforce ready for dynamic security assessment.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PAGE 3: COMPANY RELEVANCE (Dedicated detailed page) ================= -->
+<div id="relevancePage" class="page">
+  <div class="container">
+    <div class="hero-title" style="padding-bottom: 1rem;">
+      <h2 style="font-size: 2.2rem;">Training Insights: Direct Relevance to Power Companies & Utilities</h2>
+      <p>How each module translates into operational excellence, investment protection, and grid resilience</p>
+    </div>
+
+    <div class="relevance-page-card">
+      <h3 style="color:#1a4d2e; margin-bottom: 1rem;">Strategic Impact</h3>
+      <p>The CDME training program equips engineers with advanced dynamic modeling skills that directly address critical pain points for electric utilities. Below is a structured mapping of training divisions.</p>
+    </div>
+
+    <div class="division-block">
+      <div class="division-title">Frequency Stability & Control</div>
+      <div class="subdivision-item">
+        <div class="subdiv-text"><h4>Company Value: Grid Code Compliance & Reliability</h4><p>Frequency Nadir, RoCoF, and inertia estimation directly impact under-frequency load shedding (UFLS) settings. With increased renewables, accurate COI frequency monitoring avoids blackouts. Relevance: NEA's real-time control center can reduce frequency deviations by up to 35% using modeled insights.</p><div class="code-note">📈 Direct ROI: fewer load shedding events, improved power quality.</div></div>
+      </div>
+    </div>
+
+    <div class="division-block">
+      <div class="division-title">Small Signal Stability & PSS Tuning</div>
+      <div class="subdivision-item">
+        <div class="subdiv-text"><h4>Oscillation Damping & Asset Lifespan</h4><p>Poorly damped electromechanical oscillations reduce transmission capacity and cause fatigue. Using eigenvalue analysis and Power System Stabilizers (PSS_STAB1), companies can increase power transfer by 15–20% while avoiding inter-area oscillations. Applicable to 132kV and 400kV corridors.</p><div class="code-note">⚙️ PSS tuning → prevents generator shaft fatigue, enhances grid stability margin.</div></div>
+      </div>
+    </div>
+
+    <div class="division-block">
+      <div class="division-title">Hydropower Modeling (OpenHPL & ODE)</div>
+      <div class="subdivision-item">
+        <div class="subdiv-text"><h4>Digital Twins for Marsyangdi & Other Plants</h4><p>ODE-based hydropower models enable predictive governor tuning, reduce wear, and improve frequency response. For a utility like NEA, this means reduced downtime and optimized water usage. OpenHPL simulations directly inform maintenance schedules.</p><div class="code-note">💧 Increased plant efficiency by 8–12% through model-based control.</div></div>
+      </div>
+    </div>
+
+    <div class="division-block">
+      <div class="division-title">Protection Coordination & Fault Analysis</div>
+      <div class="subdivision-item">
+        <div class="subdiv-text"><h4>Preventing Cascading Failures</h4><p>Kathmandu Valley case study revealed 59% relay failure under three-phase faults. Optimized settings (distance + OCR) reduce miscoordination to near zero, avoiding widespread blackouts. This saves millions in outage costs and improves safety.</p><div class="code-note">🔧 N-1 contingency validated → enhanced reliability indices (SAIDI/SAIFI).</div></div>
+      </div>
+    </div>
+
+    <div class="division-block">
+      <div class="division-title">Voltage Stability (QV/PV & Long-term)</div>
+      <div class="subdivision-item">
+        <div class="subdiv-text"><h4>Reactive Power Management & Investment Deferral</h4><p>QV curves, VSM, and compensator sizing allow utilities to avoid over-investment in reactive compensation. By calculating exact reactive power margin, companies can defer capacitor bank installation by 2–3 years while maintaining voltage within limits.</p><div class="code-note">💰 Capex optimization: precise compensator sizing reduces upfront costs by ~20%.</div></div>
+      </div>
+    </div>
+
+    <div class="division-block">
+      <div class="division-title">Transient Stability & Critical Clearing Time</div>
+      <div class="subdivision-item">
+        <div class="subdiv-text"><h4>Blackout Prevention & Protection Settings</h4><p>CCT and TSI indices guide relay setting coordination. For the Nepalese grid, fault clearance time optimization prevents loss of synchronism, especially near hydropower plants. Company benefit: enhanced grid resilience against extreme contingencies.</p><div class="code-note">⏱️ Reduced risk of cascading trips; increased transfer capability.</div></div>
+      </div>
+    </div>
+
+    <div class="stats-highlight">
+      <h3 style="margin-bottom: 0.8rem;">Quantifiable Benefits for Electric Utilities</h3>
+      <ul style="margin-left: 1.5rem; line-height: 1.6;">
+        <li>Frequency Nadir improvement: up to 0.3 Hz better with optimized governor settings</li>
+        <li>Damping ratio increase: from 5% to >12% after PSS tuning → more stable power transfer</li>
+        <li>Protection miscoordination reduction: from 59% failure to <5% (Kathmandu Valley model)</li>
+        <li>Voltage stability margin (VSM) increase: +15% through compensator placement</li>
+        <li>Inertia estimation accuracy: ±5% using PMU-based validation techniques</li>
+      </ul>
+    </div>
+
+    <div class="relevance-section" style="margin-top: 1rem;">
+      <div class="relevance-title"><span>🏭</span> <span>Implementation Roadmap</span></div>
+      <div class="relevance-grid">
+        <div class="rel-card"><h4>Phase 1: Assessment</h4><p>Perform eigenvalue and frequency stability audit using DIgSILENT models.</p></div>
+        <div class="rel-card"><h4>Phase 2: Optimization</h4><p>Apply PSS, governor retuning, and protection coordination based on task insights.</p></div>
+        <div class="rel-card"><h4>Phase 3: Real-time integration</h4><p>Deploy COI frequency monitoring & voltage stability dashboards in control rooms.</p></div>
+      </div>
+      <p style="margin-top: 1.5rem; font-weight: 500;">🔗 The training directly supports grid expansion, cross-border power trade, and renewable energy targets.</p>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <p>© 2026 CDME — Kathmandu University, DoEEE | All hands-on tasks based on DIgSILENT PowerFactory & dynamic simulations | Three-page insight system</p>
+</footer>
+
+<script>
+  // Gallery items (visual summary)
+  const galleryItems = [
+    { img: "image 6.png", title: "Frequency Stability Tasks", desc: "Nadir, RoCoF, G2 outage, load step" },
+    { img: "image7.png", title: "Small Signal & Eigenvalues", desc: "Modal analysis, PSS tuning, participation factors" },
+    { img: "image8.png", title: "Transient Stability", desc: "CCT, TSI, synchronizing torque, fault clearance" },
+    { img: "image9.png", title: "Voltage Stability", desc: "QV/PV curves, VSM, compensator sizing" },
+    { img: "image10.png", title: "Modeling & Simulation", desc: "Generator addition, line length variation, PSS_STAB1" },
+    { img: "image11.png", title: "Protection & Faults", desc: "3-phase faults, active power plots, CSV export" }
+  ];
+
+  function buildGallery() {
+    const galleryContainer = document.getElementById('galleryScroll');
+    if (!galleryContainer) return;
+    galleryContainer.innerHTML = '';
+    galleryItems.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'gallery-card';
+      card.innerHTML = `<img class="gallery-img" src="${item.img}" alt="${item.title}" loading="lazy"><h3>${item.title}</h3><p>${item.desc}</p>`;
+      galleryContainer.appendChild(card);
+    });
+    enableDragScroll(galleryContainer);
+  }
+
+  function enableDragScroll(container) {
+    let isDown = false, startX, scrollLeft;
+    container.addEventListener('mousedown', (e) => { isDown = true; container.style.cursor = 'grabbing'; startX = e.pageX - container.offsetLeft; scrollLeft = container.scrollLeft; });
+    container.addEventListener('mouseleave', () => { isDown = false; container.style.cursor = 'grab'; });
+    container.addEventListener('mouseup', () => { isDown = false; container.style.cursor = 'grab'; });
+    container.addEventListener('mousemove', (e) => { if (!isDown) return; e.preventDefault(); const x = e.pageX - container.offsetLeft; const walk = (x - startX) * 1.5; container.scrollLeft = scrollLeft - walk; });
+    container.style.cursor = 'grab';
+  }
+
+  // TASKS DATA (all tasks from images + slides, structured into divisions / subdivisions)
+  const tasksData = [
+    { division: "Initial System Modeling & Eigenvalue Analysis", tasks: [
+      { title: "Task 1: Model Setup & Modal Analysis", desc: "Generator: 69MW, 11kV; Excitation IEEET1S; Governor IEEE3; lines 80km. Run eigenvalue analysis → extract critical eigenvalues (real part, osc frequency, damping ratio %), participation factor, identify electro-mechanical modes.", img: "image12.png" }
+    ]},
+    { division: "Small Signal Stability & Fault Response", tasks: [
+      { title: "Task 2: 3‑phase fault at Bus 2 (5s, clear 5.1s)", desc: "Plot active power through transmission line. Save CSV for time-domain comparison. Record oscillations.", img: "image2.png" },
+      { title: "Task 3: Line length 200km, x=0.4Ω/km", desc: "Recompute eigenvalues: critical real part, damping ratio. Participation factor identification. Compare dynamic response with base case.", img: "image13.png" },
+      { title: "Task 4: 3‑phase fault (long line)", desc: "Apply fault at Bus 2, clear 5.1s → plot active power, compare CSV with Task 2. Observe reduced damping.", img: "image14.png" }
+    ]},
+    { division: "Power System Stabilizer (PSS) Tuning", tasks: [
+      { title: "Task 5: Add PSS_STAB1", desc: "Add PSS model to generator. Extract critical eigenvalue (real part, frequency, damping ratio). Note improvement in damping ratio. Find participation factor of critical electromechanical mode.", img: "image10.png" },
+      { title: "Task 6: PSS + Fault Response", desc: "Apply 3-phase symmetrical fault at Bus 2 (5s–5.1s). Plot active power, compare CSV with Task 4. Observe oscillation damping enhancement.", img: "image15.png" },
+      { title: "Task 7: Parameter Sweep on PSS", desc: "Test different PSS gains & time constants → evaluate damping factor improvement and system responses.", img: "image16.png" }
+    ]},
+    { division: "Frequency Stability & Generator Outage", tasks: [
+      { title: "Task 4 (Frequency): Add 20MW generator", desc: "Add 20MW gen (11kV) via 50MVA transformer (11/132kV, X=0.05pu). Run time domain 20s. Outage of G2 → plot frequency response. Extract NADIR, over-frequency, RoCoF.", img: "image17.png" },
+      { title: "Task 5: Load increase 10% at 5s", desc: "Increase active & reactive load by 10% at t=5s. Record frequency indices: nadir, RoCoF, steady-state error.", img: "task5.png" },
+      { title: "Task 6: External Grid loss", desc: "Remove external grid connection at 5s → islanded frequency behavior. List NADIR, over-frequency, RoCoF.", img: "task6.png" }
+    ]},
+    { division: "Long-Term Voltage Stability (QV/PV)", tasks: [
+      { title: "Task 1 (Voltage): P-V curve & VSM", desc: "Increase load to 80MW, 0.8pf, Transformer2 to 100MVA. Plot P-V curve load bus → compute Voltage Stability Margin (VSM) and bus sensitivity dV/dP.", img: "PVCURVE.png" },
+      { title: "Task 2: QV curve & compensator", desc: "Plot QV curve load bus → calculate Reactive Power Margin (RPM). Determine compensator size to bring voltage to 1pu, add compensator and verify new voltage.", img: "image9.png" }
+    ]},
+    { division: "Transient Voltage Stability & Dynamic Loads", tasks: [
+      { title: "Task 3 (Transient Voltage): Compensator off", desc: "Disable compensator, apply 3-phase fault at load bus (5s–5.1s). Plot bus voltage.", img: "transientstable.png" },
+      { title: "Dynamic load 80% & 95%", desc: "Increase dynamic load portion to 80% → compare voltage recovery. Increase to 95%, note voltage collapse behavior.", img: "dynamic.png" }
+    ]},
+    { division: "Hydropower Modeling & OpenHPL (Webinar)", tasks: [
+      { title: "Hydropower ODE Models Demonstration", desc: "Introduction to OpenHPL library, ODE models for hydropower. Marsyangdi plant simulation, governor tuning, model fitting for Nepalese hydropower.", img: "image5.png" }
+    ]},
+    
+  ];
+
+  function buildTasksPage() {
+    const container = document.getElementById('tasksContainer');
+    if (!container) return;
+    container.innerHTML = '';
+    for (const division of tasksData) {
+      const divisionDiv = document.createElement('div');
+      divisionDiv.className = 'division-block';
+      const titleDiv = document.createElement('div');
+      titleDiv.className = 'division-title';
+      titleDiv.innerHTML = `<span>${division.division}</span>`;
+      divisionDiv.appendChild(titleDiv);
+      for (const task of division.tasks) {
+        const subItem = document.createElement('div');
+        subItem.className = 'subdivision-item';
+        subItem.innerHTML = `
+          <div class="subdiv-img"><img src="${task.img}" alt="${task.title}" loading="lazy"></div>
+          <div class="subdiv-text"><h4>${task.title} <span class="task-badge">hands-on</span></h4><p>${task.desc}</p><div class="code-note">📁 DIgSILENT PowerFactory · CSV export · Modal analysis</div></div>
+        `;
+        divisionDiv.appendChild(subItem);
+      }
+      container.appendChild(divisionDiv);
+    }
+    // Research directions note
+    const extraNote = document.createElement('div');
+    extraNote.className = 'division-block';
+    extraNote.style.background = '#fefce8';
+    extraNote.innerHTML = `<div class="division-title">🔬 Possible Research Directions (from CDME Sessions)</div><div class="subdivision-item" style="flex-direction:column; align-items:flex-start;"><p>✅ Validation of frequency stability indices using SCADA/PMUs<br>✅ Incorporation of RES and its control on frequency regulation<br>✅ Improvement of f<sub>nadir</sub> and estimation of system inertia<br>✅ PSS tuning using Physics-Informed Neural Networks (PINN)<br>✅ Transient stability assessment for high renewable scenarios</p></div>`;
+    container.appendChild(extraNote);
+  }
+
+  // Navigation for three pages
+  function initNavigation() {
+    const navLinks = document.querySelectorAll('.nav-link');
+    const pages = {
+      home: document.getElementById('homePage'),
+      tasks: document.getElementById('tasksPage'),
+      relevance: document.getElementById('relevancePage')
+    };
+    function setActivePage(pageId) {
+      Object.keys(pages).forEach(id => { pages[id].classList.remove('active-page'); });
+      pages[pageId].classList.add('active-page');
+      navLinks.forEach(link => {
+        const linkPage = link.getAttribute('data-page');
+        link.classList.remove('active');
+        if ((linkPage === 'home' && pageId === 'home') || (linkPage === 'tasks' && pageId === 'tasks') || (linkPage === 'relevance' && pageId === 'relevance')) {
+          link.classList.add('active');
+        }
+      });
+      if (pageId === 'home') {
+        const gallery = document.getElementById('galleryScroll');
+        if (gallery) enableDragScroll(gallery);
+      }
+    }
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        const pageName = link.getAttribute('data-page');
+        if (pageName === 'home') setActivePage('home');
+        else if (pageName === 'tasks') setActivePage('tasks');
+        else if (pageName === 'relevance') setActivePage('relevance');
+      });
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    buildGallery();
+    buildTasksPage();
+    initNavigation();
+    const gallery = document.getElementById('galleryScroll');
+    if(gallery) enableDragScroll(gallery);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>CDME 2026 | Training Summary Poster | All Learnings & Insights</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #e2e9ef;
+      font-family: 'Inter', sans-serif;
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Poster container - print-friendly & clean */
+    .poster {
+      max-width: 1200px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 48px;
+      box-shadow: 0 30px 50px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+      transition: all 0.2s;
+    }
+
+    /* Header Banner */
+    .poster-header {
+      background: linear-gradient(135deg, #0e3b2c, #1a5f48);
+      color: white;
+      padding: 2rem 2.5rem;
+      text-align: center;
+    }
+    .poster-header h1 {
+      font-size: 2.8rem;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+    }
+    .poster-header p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      margin-top: 0.6rem;
+    }
+    .date-badge {
+      display: inline-block;
+      background: #f4b94230;
+      backdrop-filter: blur(4px);
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      margin-top: 1rem;
+      font-weight: 500;
+    }
+
+    /* Main content grid */
+    .poster-content {
+      padding: 2rem 2.5rem;
+    }
+
+    /* two column layout for key sections */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-card {
+      background: #f9fefb;
+      border-radius: 32px;
+      padding: 1.6rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      border: 1px solid #ddebe4;
+      transition: all 0.2s;
+    }
+    .section-card h3 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #165a3e;
+      border-left: 5px solid #2b7a4b;
+      padding-left: 1rem;
+      margin-bottom: 1.2rem;
+    }
+    .section-card ul, .key-list {
+      list-style: none;
+      padding-left: 0;
+    }
+    .section-card li {
+      margin-bottom: 0.75rem;
+      padding-left: 1.8rem;
+      position: relative;
+      line-height: 1.4;
+      font-size: 0.98rem;
+    }
+    .section-card li:before {
+      content: "⚡";
+      position: absolute;
+      left: 0;
+      color: #2b7a4b;
+      font-weight: bold;
+    }
+
+    .badge-tech {
+      background: #eef6f1;
+      padding: 0.2rem 0.8rem;
+      border-radius: 24px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #1a6b46;
+      display: inline-block;
+      margin-right: 0.4rem;
+    }
+
+    /* highlight stats */
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-between;
+      margin: 1.8rem 0;
+    }
+    .stat-box {
+      background: #ecf6f1;
+      border-radius: 28px;
+      padding: 1rem 1.2rem;
+      flex: 1;
+      text-align: center;
+      border: 1px solid #cde0d7;
+    }
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #1b5e3f;
+    }
+
+    /* tasks / models summary */
+    .compact-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.8rem;
+    }
+    .compact-item {
+      background: white;
+      border-radius: 40px;
+      padding: 0.3rem 1rem;
+      border: 1px solid #cfe3da;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .full-width {
+      margin-top: 2rem;
+      background: #fefaf0;
+      border-radius: 32px;
+      padding: 1.5rem;
+      border-left: 6px solid #e6b422;
+    }
+
+    .footer-poster {
+      background: #f1f7f4;
+      padding: 1.5rem 2.5rem;
+      text-align: center;
+      border-top: 1px solid #cfe0d8;
+      font-size: 0.85rem;
+      color: #3c6e4f;
+    }
+
+    @media (max-width: 800px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+      }
+      .poster-header h1 { font-size: 2rem; }
+      .poster-content { padding: 1.5rem; }
+    }
+    @media print {
+      body { background: white; padding: 0; }
+      .poster { box-shadow: none; margin: 0; border-radius: 0; }
+      .badge-tech, .stat-box { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<div class="poster">
+  <div class="poster-header">
+    <h1>📊 CDME 2026 · Training Summary Poster</h1>
+    <p>Capacity Building in Dynamic Modeling & Analysis of the Electric Grid</p>
+    <div class="date-badge">📍 Kathmandu University, DoEEE | 2 – 5 June 2026</div>
+  </div>
+
+  <div class="poster-content">
+    <!-- Top stats -->
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-number">8+</div><div>Technical Modules</div></div>
+      <div class="stat-box"><div class="stat-number">25+</div><div>Hands-on Tasks</div></div>
+      <div class="stat-box"><div class="stat-number">4</div><div>Stability Domains</div></div>
+      <div class="stat-box"><div class="stat-number">5</div><div>Software/Models Used</div></div>
+    </div>
+
+    <!-- 2 column: core concepts + key achievements -->
+    <div class="grid-2">
+      <!-- LEFT: Core Learnings -->
+      <div class="section-card">
+        <h3>📚 Core Technical Learnings</h3>
+        <ul>
+          <li><strong>Frequency Stability:</strong> RoCoF, Nadir frequency, Center of Inertia (COI) frequency, governor response, load damping, AGC — applied to Nepalese grid case studies.</li>
+          <li><strong>Small Signal Stability:</strong> Eigenvalue analysis, participation factors, electromechanical modes, damping ratio improvement via PSS_STAB1.</li>
+          <li><strong>Transient Stability:</strong> Critical Clearing Time (CCT), Transient Stability Index (TSI), synchronizing torque, St. Clair chart, fault simulations.</li>
+          <li><strong>Voltage Stability:</strong> QV/PV curves, Voltage Stability Margin (VSM), Reactive Power Margin (RPM), compensator sizing, dynamic load impact.</li>
+          <li><strong>Hydropower Modeling:</strong> ODE models, OpenHPL library, Marsyangdi plant simulation, governor tuning, model fitting.</li>
+          <li><strong>Protection Coordination:</strong> OCR & distance relay coordination, N-1 contingency, Kathmandu Valley case (59% failure → optimized settings).</li>
+        </ul>
+      </div>
+
+      <!-- RIGHT: Tools & Hands-on Achievements -->
+      <div class="section-card">
+        <h3>🛠️ Tools & Practical Outcomes</h3>
+        <ul>
+          <li><strong>DIgSILENT PowerFactory:</strong> Modeled generators, lines, exciters (IEEET1S), governors (IEEE G3), PSS, faults, eigenvalue modal analysis.</li>
+          <li><strong>OpenHPL (Python):</strong> ODE hydropower simulations, Marsyangdi parameter fitting.</li>
+          <li><strong>Key Tasks Completed:</strong> Generator addition/outage, 3-phase fault analysis, line length variation (80→200km), load step (10%), external grid loss, frequency NADIR extraction.</li>
+          <li><strong>CSV Export & Comparison:</strong> Simulated active power curves, compared fault responses with/without PSS, and long transmission lines.</li>
+          <li><strong>PSS Tuning:</strong> Damping ratio increased from ~5% to >12%, improved oscillation decay.</li>
+        </ul>
+        <div class="compact-list">
+          <span class="compact-item">📁 Modal Analysis</span>
+          <span class="compact-item">⚡ Fault Simulations</span>
+          <span class="compact-item">📈 QV/PV Curves</span>
+          <span class="compact-item">🎛️ PSS_STAB1</span>
+          <span class="compact-item">🌊 OpenHPL</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- All tasks & models summary (extensive list) -->
+    <div class="section-card" style="margin-top: 0.5rem;">
+      <h3>⚙️ Models & Simulations Practiced (complete list)</h3>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 0.8rem;">
+        <span class="badge-tech">69MW Generator + IEEET1S + IEEE G3</span>
+        <span class="badge-tech">80km & 200km Transmission lines</span>
+        <span class="badge-tech">3-phase fault at Bus2 (5s–5.1s)</span>
+        <span class="badge-tech">20MW generator addition/outage</span>
+        <span class="badge-tech">Load increase 10% (P & Q)</span>
+        <span class="badge-tech">External grid loss (islanding)</span>
+        <span class="badge-tech">PSS_STAB1 tuning</span>
+        <span class="badge-tech">Eigenvalue participation factors</span>
+        <span class="badge-tech">QV & PV curves + VSM</span>
+        <span class="badge-tech">Reactive power margin (RPM)</span>
+        <span class="badge-tech">Transient voltage stability (80% / 95% dynamic load)</span>
+        <span class="badge-tech">Marsyangdi Hydropower ODE</span>
+        <span class="badge-tech">Kathmandu Valley protection coordination</span>
+        <span class="badge-tech">St. Clair chart & CCT estimation</span>
+      </div>
+    </div>
+
+    <!-- Research directions & company relevance -->
+    <div class="grid-2" style="margin-bottom: 0;">
+      <div class="section-card">
+        <h3>🔬 Research Directions Inspired</h3>
+        <ul>
+          <li>Validation of frequency stability indices using SCADA/PMUs</li>
+          <li>Incorporation of renewables (RES) & their control for frequency regulation</li>
+          <li>Improvement of f<sub>nadir</sub> estimation and system inertia identification</li>
+          <li>Physics-Informed Neural Networks (PINN) for PSS parameter tuning</li>
+          <li>Transient stability assessment for high-renewable penetration scenarios</li>
+        </ul>
+      </div>
+      <div class="section-card">
+        <h3>🏢 Direct Relevance to Power Companies</h3>
+        <ul>
+          <li>Enhanced grid reliability (frequency nadir, RoCoF limits for NEA)</li>
+          <li>Oscillation damping through PSS → increased transmission capacity</li>
+          <li>Hydropower digital twins (Marsyangdi) reduce downtime & optimize water usage</li>
+          <li>Protection coordination reduces blackout risk: from 59% miscoordination → near zero</li>
+          <li>Voltage stability margins guide reactive power investment (CAPEX deferral)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Summary of key indices & personal takeaway -->
+    <div class="full-width">
+      <h3 style="color:#165a3e; display: flex; align-items: center; gap: 0.5rem;">📌 Key Performance Indices Mastered</h3>
+      <div style="display: flex; flex-wrap: wrap; gap: 1.2rem; margin-top: 1rem; justify-content: space-between;">
+        <div><strong>📉 RoCoF</strong> (Rate of change of frequency)</div>
+        <div><strong>⬇️ NADIR</strong> (minimum frequency after disturbance)</div>
+        <div><strong>⚖️ Steady-state frequency error</strong></div>
+        <div><strong>📊 Damping ratio (%)</strong></div>
+        <div><strong>🔁 Oscillation frequency (Hz)</strong></div>
+        <div><strong>⏱️ Critical Clearing Time (CCT)</strong></div>
+        <div><strong>📈 Voltage Stability Margin (VSM)</strong></div>
+        <div><strong>🧮 Participation factor (electromechanical modes)</strong></div>
+      </div>
+      <hr style="margin: 1rem 0; border-color: #d0e2d8;">
+      <p style="font-style: italic; text-align: center; font-size: 1rem;">✅ "From eigenvalue analysis to hydropower ODEs — this training bridged theory and real-world grid challenges. Prepared to tackle frequency stability, small-signal oscillations, and protection coordination in modern power systems."</p>
+    </div>
+
+    <!-- certificate & token of love mention -->
+    <div style="display: flex; gap: 1.2rem; justify-content: center; margin-top: 1.8rem; flex-wrap: wrap;">
+      <div style="background:#f4f1e1; border-radius: 60px; padding: 0.5rem 1.5rem;"><span style="font-weight:700;">🎓</span> CDME Completion Certificate (Excellence)</div>
+      <div style="background:#f4f1e1; border-radius: 60px; padding: 0.5rem 1.5rem;"><span style="font-weight:700;">💖</span> Token of Love & Group Recognition</div>
+      <div style="background:#f4f1e1; border-radius: 60px; padding: 0.5rem 1.5rem;"><span style="font-weight:700;">🏅</span> Advanced PSS Tuning Workshop</div>
+    </div>
+  </div>
+
+  <div class="footer-poster">
+    <p>📌 Summary of CDME 2026: Dynamic Modeling, Frequency/Small-Signal/Transient/Voltage Stability, Hands-on DIgSILENT, OpenHPL, Protection Coordination | All learnings consolidated for professional reference</p>
+    <p style="margin-top: 0.5rem;">Kathmandu University, Department of Electrical and Electronics Engineering | Capacity Building Program</p>
+  </div>
+</div>
+</body>
+</html>

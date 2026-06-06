@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>CDME 2026 | Training Showcase - Gallery, Tokens, Certificates & Models</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f4f9fc;
+      color: #0a2b3e;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: #ffffff;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+      border-bottom: 1px solid #e2edf2;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(2px);
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      max-width: 1450px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-size: 1.55rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #1a4b6e, #2b7a4b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+    .nav-link {
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0.5rem 0;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+      color: #1f4e6e;
+    }
+    .nav-link.active {
+      border-bottom-color: #2b7a4b;
+      color: #0f3b2c;
+    }
+    .nav-link:hover {
+      border-bottom-color: #8bbf9a;
+    }
+
+    /* Header / Title area */
+    .hero {
+      text-align: center;
+      padding: 2rem 0 1rem;
+      border-bottom: 2px solid #e2edf2;
+      margin-bottom: 2rem;
+    }
+    .hero h1 {
+      font-size: 2.8rem;
+      background: linear-gradient(135deg, #1f5e3f, #1e4b6e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p {
+      color: #3c6e4f;
+      margin-top: 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    /* Division Card (each block: Gallery, Token of Love, Certificate, Models) */
+    .division-card {
+      background: white;
+      border-radius: 36px;
+      margin-bottom: 3rem;
+      box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      transition: all 0.2s ease;
+      border: 1px solid #e0ede6;
+    }
+    .division-header {
+      background: #eef6f1;
+      padding: 1.2rem 2rem;
+      border-left: 8px solid #2b7a4b;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .division-header h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #1a4d2e;
+    }
+    .division-content {
+      padding: 1.8rem;
+    }
+
+    /* Gallery: sideways scroll */
+    .gallery-scroll {
+      display: flex;
+      overflow-x: auto;
+      gap: 1.8rem;
+      scroll-behavior: smooth;
+      padding: 0.5rem 0.5rem 1.2rem;
+      scrollbar-width: thin;
+      cursor: grab;
+    }
+    .gallery-scroll:active {
+      cursor: grabbing;
+    }
+    .gallery-scroll::-webkit-scrollbar {
+      height: 6px;
+    }
+    .gallery-scroll::-webkit-scrollbar-track {
+      background: #d9e2e8;
+      border-radius: 10px;
+    }
+    .gallery-scroll::-webkit-scrollbar-thumb {
+      background: #2b7a4b;
+      border-radius: 10px;
+    }
+    .gallery-card {
+      min-width: 280px;
+      background: #ffffff;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s, box-shadow 0.2s;
+      flex-shrink: 0;
+      border: 1px solid #eaf3ed;
+    }
+    .gallery-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 28px -12px rgba(0, 0, 0, 0.15);
+    }
+    .gallery-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      background: #cbd5e1;
+    }
+    .gallery-card h3 {
+      padding: 1rem 1rem 0.3rem;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    .gallery-card p {
+      padding: 0 1rem 1.2rem;
+      color: #2d5a3b;
+      font-size: 0.9rem;
+    }
+
+    /* Subdivisions for Token of Love, Certificates, Models (image + text side by side) */
+    .subdivision-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+    .subdivision-item {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      align-items: center;
+      background: #fefef9;
+      border-radius: 28px;
+      padding: 1.2rem;
+      transition: background 0.2s;
+      border: 1px solid #e2f0e8;
+    }
+    .subdivision-item:hover {
+      background: #fafff7;
+    }
+    .subdiv-img {
+      flex: 1.2;
+      min-width: 180px;
+    }
+    .subdiv-img img {
+      width: 100%;
+      height: auto;
+      max-height: 160px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.05);
+    }
+    .subdiv-text {
+      flex: 2.5;
+    }
+    .subdiv-text h4 {
+      font-size: 1.4rem;
+      color: #1a4d2e;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .badge {
+      background: #2b7a4b20;
+      color: #1f5e3f;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+    }
+    .subdiv-text p {
+      line-height: 1.5;
+      color: #2c4a33;
+    }
+
+    /* love note / extra style */
+    .love-note {
+      margin-top: 1rem;
+      text-align: center;
+      background: #fff5e6;
+      padding: 1rem;
+      border-radius: 48px;
+      font-style: italic;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      color: #537a6a;
+      border-top: 1px solid #cfe0d8;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 700px) {
+      .division-header h2 { font-size: 1.4rem; }
+      .subdivision-item { flex-direction: column; text-align: center; }
+      .hero h1 { font-size: 1.8rem; }
+      .container { padding: 0 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="navbar">
+  <a href="index.html"><div class="nav-container">
+    <div class="logo">⚡ CDME 2026 | Training Insights</div>
+    <div class="nav-links">
+      <div class="nav-link active" data-page="home">Home & Gallery</div>
+    </div>
+  </div></a>
+</div>
+<div class="container">
+  <div class="hero">
+    <h1>📸 CDME 2026 | Training Showcase</h1>
+    <p>Gallery · Token of Love · Certificates · Models I Practiced</p>
+  </div>
+
+  <!-- ==================== DIVISION 1: GALLERY (sideways rolling) ==================== -->
+  <div class="division-card">
+    <div class="division-header">
+      <span style="font-size: 2rem;">📸</span>
+      <h2>Gallery — Rolling Moments</h2>
+    </div>
+    <div class="division-content">
+      <div class="gallery-scroll" id="mainGalleryScroll"></div>
+      <p style="margin-top: 1rem; font-size: 0.85rem; color: #2b6e46;">← drag sideways to explore training snapshots, simulations, and hands-on sessions →</p>
+    </div>
+  </div>
+
+  
+
+  <!-- ==================== DIVISION 3: CERTIFICATES (subdivisions) ==================== -->
+  <div class="division-card">
+    <div class="division-header">
+      <span style="font-size: 2rem;">🎓</span>
+      <h2>Certificate</h2>
+    </div>
+    <div class="division-content">
+      <div class="subdivision-list">
+        
+        <div class="subdivision-item">
+          <div class="subdiv-img"><img src="https://picsum.photos/id/169/400/250" alt="cert3"></div>
+          <div class="subdiv-text">
+            <h4>Hydropower Modeling & OpenHPL</h4>
+            <p>Certificate of participation in advanced hydropower ODE modeling, feature extension of OpenHPL, and Marsyangdi plant simulation — a joint recognition by USN, Norway & KU.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DIVISION 4: MODELS I PRACTICED (subdivisions) ==================== -->
+  <div class="division-card">
+    <div class="division-header">
+      <span style="font-size: 2rem;">⚙️</span>
+      <h2>Models I Practiced — Hands-on Simulations</h2>
+    </div>
+    <div class="division-content">
+      <div class="subdivision-list">
+        <div class="subdivision-item">
+          <div class="subdiv-img"><img src="image.png" alt="gen model"></div>
+          <div class="subdiv-text">
+            <h4>Generator & Excitation Systems</h4>
+            <p>IEEE T1S exciter + IEEE G3 governor. Modelled 69MW synchronous generator, eigenvalue analysis, AVR tuning for voltage regulation.</p>
+          </div>
+        </div>
+        <div class="subdivision-item">
+          <div class="subdiv-img"><img src="image2.png" alt="line model"></div>
+          <div class="subdiv-text">
+            <h4>Transmission Line & Fault Scenarios</h4>
+            <p>80km / 200km line models (r=0.01Ω/km, x=0.06 to 0.4Ω/km). Simulated 3-phase faults at Bus2, extracted active power oscillations and CSV exports.</p>
+          </div>
+        </div>
+        <div class="subdivision-item">
+          <div class="subdiv-img"><img src="image3.png" alt="pss"></div>
+          <div class="subdiv-text">
+            <h4>Power System Stabilizer (PSS_STAB1)</h4>
+            <p>Added PSS to improve damping ratio from 5% to >12%. Compared eigenvalue shifts and transient response after fault clearance.</p>
+          </div>
+        </div>
+        <div class="subdivision-item">
+          <div class="subdiv-img"><img src="image3.png" alt="freq"></div>
+          <div class="subdiv-text">
+            <h4>Frequency Response & Load Models</h4>
+            <p>20MW generator addition & outage → computed NADIR, RoCoF, over-frequency. Load increase (10% at 5s) → steady-state deviation analysis.</p>
+          </div>
+        </div>
+        <div class="subdivision-item">
+          <div class="subdiv-img"><img src="image4.png" alt="dynamic load"></div>
+          <div class="subdiv-text">
+            <h4>Dynamic + Static Load Composition</h4>
+            <p>70% static / 30% dynamic load. Transient voltage stability assessment with 80% and 95% dynamic load portions.</p>
+          </div>
+        </div>
+        <div class="subdivision-item">
+          <div class="subdiv-img"><img src="image5.png" alt="hydro"></div>
+          <div class="subdiv-text">
+            <h4>Hydropower ODE (OpenHPL)</h4>
+            <p>Marsyangdi hydropower simulation using ODEs, governor response, penstock dynamics, and model fitting for Nepalese hydro characteristics.</p>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <p>© 2026 CDME — Kathmandu University, DoEEE | Gallery · Token of Love · Certificates · Hands-on Models | One unified page, four powerful divisions</p>
+</footer>
+
+<script>
+  // ------------------------- GALLERY (rolling sideways) -------------------------
+  const galleryItems = [
+    { img: "https://picsum.photos/id/26/400/250", title: "Frequency Response Plots", desc: "RoCoF & Nadir analysis" },
+    { img: "https://picsum.photos/id/91/400/250", title: "Eigenvalue Modal Analysis", desc: "Small-signal stability" },
+    { img: "https://picsum.photos/id/155/400/250", title: "3-Phase Fault Simulation", desc: "Active power oscillations" },
+    { img: "https://picsum.photos/id/42/400/250", title: "PSS Tuning Session", desc: "Damping improvement" },
+    { img: "https://picsum.photos/id/20/400/250", title: "Hydropower Modeling", desc: "OpenHPL in action" },
+    { img: "https://picsum.photos/id/169/400/250", title: "Protection Coordination", desc: "Kathmandu Valley study" },
+    { img: "https://picsum.photos/id/88/400/250", title: "Voltage Stability Curves", desc: "QV/PV margin" },
+    { img: "https://picsum.photos/id/64/400/250", title: "Generator Excitation Lab", desc: "AVR tuning & eigenvalues" }
+  ];
+
+  function buildRollingGallery() {
+    const galleryContainer = document.getElementById('mainGalleryScroll');
+    if (!galleryContainer) return;
+    galleryContainer.innerHTML = '';
+    galleryItems.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'gallery-card';
+      card.innerHTML = `
+        <img class="gallery-img" src="${item.img}" alt="${item.title}" loading="lazy">
+        <h3>${item.title}</h3>
+        <p>${item.desc}</p>
+      `;
+      galleryContainer.appendChild(card);
+    });
+    enableDragScroll(galleryContainer);
+  }
+
+  function enableDragScroll(container) {
+    let isDown = false;
+    let startX;
+    let scrollLeft;
+    container.addEventListener('mousedown', (e) => {
+      isDown = true;
+      container.style.cursor = 'grabbing';
+      startX = e.pageX - container.offsetLeft;
+      scrollLeft = container.scrollLeft;
+    });
+    container.addEventListener('mouseleave', () => {
+      isDown = false;
+      container.style.cursor = 'grab';
+    });
+    container.addEventListener('mouseup', () => {
+      isDown = false;
+      container.style.cursor = 'grab';
+    });
+    container.addEventListener('mousemove', (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - container.offsetLeft;
+      const walk = (x - startX) * 1.5;
+      container.scrollLeft = scrollLeft - walk;
+    });
+    container.style.cursor = 'grab';
+  }
+
+  // optional: small adjustment to ensure any gallery images load smoothly and drag works after dynamic load
+  document.addEventListener('DOMContentLoaded', () => {
+    buildRollingGallery();
+    const galleryScroll = document.getElementById('mainGalleryScroll');
+    if (galleryScroll) enableDragScroll(galleryScroll);
+  });
+</script>
+</body>
+</html>
